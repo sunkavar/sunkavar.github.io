@@ -70,7 +70,7 @@
        when close, plus a subtle cursor "grab" effect. 2D canvas, no deps. */
     var particleCanvas = document.getElementById('particleCanvas');
 
-    if (particleCanvas && !prefersReducedMotion && window.innerWidth > 768) {
+    if (particleCanvas && !prefersReducedMotion) {
         (function () {
             var ctx = particleCanvas.getContext('2d');
             var hero = particleCanvas.parentElement;
@@ -194,6 +194,149 @@
             resize();
             requestAnimationFrame(step);
         })();
+    }
+
+    /* ---------- Mobile: show the first few items of long lists, expand on demand ---------- */
+    var mobileQuery = window.matchMedia('(max-width: 768px)');
+    document.querySelectorAll('[data-mobile-limit]').forEach(function (list) {
+        var limit = parseInt(list.dataset.mobileLimit, 10);
+        var items = Array.prototype.slice.call(list.children);
+        if (items.length <= limit) return;
+        var expanded = false;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'show-more';
+        list.insertAdjacentElement('afterend', btn);
+        var apply = function () {
+            var collapse = mobileQuery.matches && !expanded;
+            items.forEach(function (el, i) { el.hidden = collapse && i >= limit; });
+            btn.hidden = !mobileQuery.matches;
+            btn.textContent = expanded ? 'Show fewer' : 'Show all ' + items.length + ' ' + (list.dataset.mobileLabel || '');
+            btn.setAttribute('aria-expanded', String(expanded));
+        };
+        btn.addEventListener('click', function () {
+            expanded = !expanded;
+            apply();
+            if (!expanded) list.scrollIntoView({ block: 'start' });
+        });
+        mobileQuery.addEventListener('change', apply);
+        apply();
+    });
+
+    /* ---------- Mobile: tap a tile to open its full details in a bottom sheet ---------- */
+    var sheetOverlay = document.createElement('div');
+    sheetOverlay.className = 'sheet-overlay';
+    sheetOverlay.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-label="Details"><button type="button" class="sheet-close" aria-label="Close details">&times;</button><div class="sheet-body"></div></div>';
+    document.body.appendChild(sheetOverlay);
+    var sheetBody = sheetOverlay.querySelector('.sheet-body');
+    var sheetClose = sheetOverlay.querySelector('.sheet-close');
+    var sheetOpener = null;
+
+    var closeSheet = function () {
+        sheetOverlay.classList.remove('is-open');
+        document.body.style.overflow = '';
+        if (sheetOpener) sheetOpener.focus();
+    };
+
+    var openSheet = function (card) {
+        var clone = card.cloneNode(true);
+        clone.classList.remove('reveal', 'is-in');
+        clone.removeAttribute('tabindex');
+        clone.removeAttribute('role');
+        sheetBody.innerHTML = '';
+        sheetBody.appendChild(clone);
+        sheetOpener = card;
+        sheetOverlay.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        sheetClose.focus();
+    };
+
+    document.querySelectorAll('.focus-card, .skill-card, .cred-card, .event-card').forEach(function (card) {
+        card.addEventListener('click', function (event) {
+            if (event.target.closest('a')) return;
+            if (mobileQuery.matches) openSheet(card);
+        });
+        card.addEventListener('keydown', function (event) {
+            if (mobileQuery.matches && (event.key === 'Enter' || event.key === ' ')) {
+                event.preventDefault();
+                openSheet(card);
+            }
+        });
+        var syncRole = function () {
+            if (mobileQuery.matches) {
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+            } else {
+                card.removeAttribute('role');
+                card.removeAttribute('tabindex');
+            }
+        };
+        mobileQuery.addEventListener('change', syncRole);
+        syncRole();
+    });
+
+    sheetClose.addEventListener('click', closeSheet);
+    sheetOverlay.addEventListener('click', function (event) {
+        if (event.target === sheetOverlay) closeSheet();
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && sheetOverlay.classList.contains('is-open')) closeSheet();
+    });
+
+    /* ---------- Mobile journey: stepper with one detail card ---------- */
+    var timeline = document.querySelector('.timeline');
+    if (timeline) {
+        var stops = Array.prototype.slice.call(timeline.querySelectorAll('.timeline-item'));
+        var stepper = document.createElement('div');
+        stepper.className = 'journey-stepper';
+        stepper.setAttribute('role', 'tablist');
+        stepper.setAttribute('aria-label', 'Career milestones');
+        var shortYears = function (text) {
+            var parts = text.split(/\s*[–-]\s*/);
+            if (parts.length < 2) return text;
+            var end = /present/i.test(parts[1]) ? 'now' : parts[1].slice(-2);
+            return parts[0] + '–' + end;
+        };
+        var buttons = stops.map(function (item, i) {
+            var year = item.querySelector('.timeline-year');
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'journey-stop';
+            btn.setAttribute('role', 'tab');
+            btn.id = 'journey-stop-' + i;
+            btn.style.setProperty('--dot-color', getComputedStyle(item).getPropertyValue('--dot-color'));
+            btn.innerHTML = '<span class="journey-dot" aria-hidden="true"></span><span class="journey-year mono">' + shortYears(year ? year.textContent : '') + '</span><span class="journey-role">' + (item.dataset.short || '') + '</span>';
+            item.setAttribute('role', 'tabpanel');
+            item.setAttribute('aria-labelledby', btn.id);
+            btn.addEventListener('click', function () { select(i); });
+            stepper.appendChild(btn);
+            return btn;
+        });
+        var select = function (index) {
+            stops.forEach(function (item, i) { item.classList.toggle('is-current', i === index); });
+            buttons.forEach(function (btn, i) {
+                btn.setAttribute('aria-selected', String(i === index));
+                btn.classList.toggle('is-passed', i <= index);
+            });
+            stepper.style.setProperty('--progress', stops.length > 1 ? index / (stops.length - 1) : 1);
+            current = index;
+        };
+        var current = 0;
+        timeline.classList.add('is-stepper');
+        timeline.insertAdjacentElement('beforebegin', stepper);
+
+        var touchX = null;
+        timeline.addEventListener('touchstart', function (event) { touchX = event.touches[0].clientX; }, { passive: true });
+        timeline.addEventListener('touchend', function (event) {
+            if (touchX === null) return;
+            var dx = event.changedTouches[0].clientX - touchX;
+            touchX = null;
+            if (Math.abs(dx) < 40) return;
+            var next = current + (dx < 0 ? 1 : -1);
+            if (next >= 0 && next < stops.length) select(next);
+        }, { passive: true });
+
+        select(stops.length - 1);
     }
 
     /* ---------- Count-up animation (adapted from 21st.dev Count Animation) ---------- */
