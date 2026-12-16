@@ -208,7 +208,7 @@
                     <span class="stat-icon icon-blue" aria-hidden="true">
                         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
                     </span>
-                    <div class="stat-card-value mono" data-count="4.2" data-prefix="$" data-suffix="B" data-decimals="1">$0B</div>
+                    <div class="stat-card-value mono" data-count="5" data-prefix="$" data-suffix="B">$0B</div>
                     <h3 class="stat-card-title">Cloud Ops Business</h3>
                     <p class="stat-card-label">Supported worldwide as a trusted advisor</p>
                 </div>
@@ -232,9 +232,9 @@
                     <span class="stat-icon icon-amber" aria-hidden="true">
                         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
                     </span>
-                    <div class="stat-card-value mono" data-count="4">0</div>
+                    <div class="stat-card-value mono" data-count="5">0</div>
                     <h3 class="stat-card-title">Product Launches Influenced</h3>
-                    <p class="stat-card-label">GenAI Observability, MCP Servers, Logs Centralization &amp; Systems Manager</p>
+                    <p class="stat-card-label">CloudWatch Omni, GenAI Observability, MCP Servers, Logs Centralization &amp; Systems Manager</p>
                 </div>
                 <div class="stat-card">
                     <span class="stat-icon icon-cyan" aria-hidden="true">
@@ -248,7 +248,7 @@
                     <span class="stat-icon icon-red" aria-hidden="true">
                         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
                     </span>
-                    <div class="stat-card-value mono" data-count="12" data-suffix="+">0+</div>
+                    <div class="stat-card-value mono" data-count="15" data-suffix="+">0+</div>
                     <h3 class="stat-card-title">Speaking Sessions</h3>
                     <p class="stat-card-label">re:Invent, Summits &amp; webinars</p>
                 </div>
@@ -437,12 +437,33 @@
             <!-- Cards run newest first; the featured card is pinned to the top because it spans two columns. -->
             <div class="events-grid">
                 <article class="event-card featured reveal">
-                    <div class="event-media">
-                        <img src="images/reinvent2025-1.jpg" alt="re:Invent 2025 COP418" loading="lazy">
+                    <div class="event-media event-media-duo">
+                        <img src="images/reinvent2026-cop401-1.jpg" alt="re:Invent 2026 COP401, presenting the VegasEats agent demo" loading="lazy" class="duo-wide">
+                        <img src="images/reinvent2026-cop401-2.jpg" alt="re:Invent 2026 COP401, speaking on stage" loading="lazy" class="duo-full">
                         <span class="event-flag mono">FEATURED</span>
                     </div>
                     <div class="event-body">
+                        <div class="event-meta mono"><span>AWS re:Invent 2026</span><span class="event-type">Code Talk</span></div>
+                        <div class="event-loc mono"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Las Vegas</span></div>
+                        <h3>Eval-driven observability for AI agents (COP401)</h3>
+                        <p>The change in mental model is to shift left. Most teams add observability after an agent ships. Shifting left means you instrument and run evals while you prototype, starting from the first line of code. You find quality, accuracy and cost issues early, so you have the evidence to trust the agent before it reaches production.</p>
+                        <a href="https://www.youtube.com/watch?v=1ZCnuSRRn3Q" target="_blank" rel="noopener" class="text-link">Watch Video &rarr;</a>
+                    </div>
+                </article>
+                <article class="event-card reveal">
+                    <div class="event-media"><img src="images/reinvent2026-cop359.jpg" alt="re:Invent 2026 COP359 session" loading="lazy"></div>
+                    <div class="event-body">
+                        <div class="event-meta mono"><span>AWS re:Invent 2026</span><span class="event-type">Chalk Talk</span></div>
+                        <div class="event-loc mono"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Las Vegas</span></div>
+                        <h3>Closing the full-stack observability gap with Amazon CloudWatch profiles (COP359)</h3>
+                        <p>How CloudWatch profiles narrow a root cause to the function and line of code. AI now writes much of our code, and someone still has to check how those changes affect quality and performance in production.</p>
+                    </div>
+                </article>
+                <article class="event-card reveal">
+                    <div class="event-media"><img src="images/reinvent2025-1.jpg" alt="re:Invent 2025 COP418" loading="lazy"></div>
+                    <div class="event-body">
                         <div class="event-meta mono"><span>AWS re:Invent 2025</span><span class="event-type">Code Talk</span></div>
+                        <div class="event-loc mono"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Las Vegas</span></div>
                         <h3>Monitor the quality and accuracy of your generative AI workloads (COP418)</h3>
                         <p>Live coding session on CloudWatch AI observability: agentic apps on Bedrock AgentCore and EKS with Strands Agents, auto-instrumented via ADOT.</p>
                         <a href="https://www.youtube.com/watch?v=YMiHLRF4a5M&list=PL2yQDdvlhXf8fUGVeljVNpQwugV7XBZRt&index=3" target="_blank" rel="noopener" class="text-link">Watch Video &rarr;</a>
@@ -452,6 +473,7 @@
                     <div class="event-media"><img src="images/generAIly-livestream.png" alt="generAIly speaking livestream, Peek Into Agents segment" loading="lazy"></div>
                     <div class="event-body">
                         <div class="event-meta mono"><span>generAIly speaking&hellip;</span><span class="event-type">Livestream</span></div>
+                        <div class="event-loc mono"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></svg><span>Virtual</span></div>
                         <h3>Peek Into Agents</h3>
                         <p>Livestream chat on shifting agent observability left into development: instrumenting and debugging agents while you build them, rather than waiting until they are in production.</p>
                         <a href="https://www.youtube.com/watch?v=2q22tDbYoRQ" target="_blank" rel="noopener" class="text-link">Watch Livestream &rarr;</a>
@@ -461,6 +483,7 @@
                     <div class="event-media"><img src="images/omni-intro.png" alt="Introducing Amazon CloudWatch Omni" loading="lazy"></div>
                     <div class="event-body">
                         <div class="event-meta mono"><span>AWS Observability Webinars</span><span class="event-type">Webinar</span></div>
+                        <div class="event-loc mono"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></svg><span>Virtual</span></div>
                         <h3>Intro to Omni</h3>
                         <p>AI-powered observability experience for agents and applications.</p>
                         <a href="https://www.youtube.com/watch?v=hBnmMysus7s&list=PLx0P9lMoFCUYwTMOyCi6IGjB9DxMXygZi&index=3" target="_blank" rel="noopener" class="text-link">Watch Webinar &rarr;</a>
@@ -470,6 +493,7 @@
                     <div class="event-media"><img src="images/renderATL2026.jpeg" alt="RenderATL 2026 breakout session" loading="lazy"></div>
                     <div class="event-body">
                         <div class="event-meta mono"><span>RenderATL 2026</span><span class="event-type">Breakout Session</span></div>
+                        <div class="event-loc mono"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Atlanta</span></div>
                         <h3>Observability in the AI Era: From Complexity to Clarity</h3>
                         <p>Airport operations and cloud operations carry the same kind of complexity, and the AI era demands a better lens on both. Walks through OpenTelemetry as a common standard, practices for improving signal-to-noise and measuring the signals that actually matter, and using AI to accelerate investigations.</p>
                     </div>
@@ -478,6 +502,7 @@
                     <div class="event-media"><img src="images/genai-webinar-2.png" alt="Beyond Auto-Dashboards: Querying and Analytics for GenAI Observability" loading="lazy"></div>
                     <div class="event-body">
                         <div class="event-meta mono"><span>GenAI Observability Series</span><span class="event-type">Webinar</span></div>
+                        <div class="event-loc mono"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></svg><span>Virtual</span></div>
                         <h3>Beyond Auto-Dashboards: Querying and Analytics for GenAI Observability</h3>
                         <p>Building custom observability for Bedrock and AgentCore: model invocation logging, ADOT agent telemetry, persona-based DevOps/FinOps dashboards, metric filters, and Logs Insights queries.</p>
                         <a href="https://www.youtube.com/watch?v=fRlG7OTARSc" target="_blank" rel="noopener" class="text-link">Watch Video &rarr;</a>
@@ -487,6 +512,7 @@
                     <div class="event-media"><img src="images/aws-stc-2026.jpg" alt="AWS Specialist Tech Conference 2026" loading="lazy"></div>
                     <div class="event-body">
                         <div class="event-meta mono"><span>AWS Specialist Tech Conf 2026</span><span class="event-type">Technical Session</span></div>
+                        <div class="event-loc mono"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Seattle</span></div>
                         <h3>Unified Observability and Eval-Driven Development for GenAI Agents</h3>
                         <p>Unified observability and eval-driven development for generative AI agents with Amazon CloudWatch.</p>
                     </div>
@@ -495,6 +521,7 @@
                     <div class="event-media"><img src="images/genai-webinar-1.png" alt="CloudWatch GenAI Observability for Amazon Bedrock and Bedrock AgentCore" loading="lazy"></div>
                     <div class="event-body">
                         <div class="event-meta mono"><span>GenAI Observability Series</span><span class="event-type">Webinar</span></div>
+                        <div class="event-loc mono"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></svg><span>Virtual</span></div>
                         <h3>CloudWatch GenAI Observability for Amazon Bedrock and Bedrock AgentCore</h3>
                         <p>From chatbots to agentic AI: monitoring non-deterministic agents in production with AgentCore Evaluations, end-to-end tracing, and a continuous improvement loop to full rollout.</p>
                         <a href="https://www.youtube.com/watch?v=fEYPUNOjnGs" target="_blank" rel="noopener" class="text-link">Watch Video &rarr;</a>
@@ -504,6 +531,7 @@
                     <div class="event-media"><img src="images/cloudopsshow-ep17.png" alt="CloudOps Show Episode 17" loading="lazy"></div>
                     <div class="event-body">
                         <div class="event-meta mono"><span>CloudOps Show &middot; Ep 17</span><span class="event-type">YouTube</span></div>
+                        <div class="event-loc mono"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></svg><span>Virtual</span></div>
                         <h3>Logs Centralization with Amazon CloudWatch</h3>
                         <p>CloudWatch Logs centralization features that simplify multi-account, multi-region log management.</p>
                         <a href="https://www.youtube.com/watch?v=FGRurnX6iW8&list=PLehXSATXjcQHj8bPSf0uZuQBoxJ7a7ag7&index=6" target="_blank" rel="noopener" class="text-link">Watch Episode &rarr;</a>
@@ -513,6 +541,7 @@
                     <div class="event-media"><img src="images/cloudopsshow-ep16.png" alt="CloudOps Show Episode 16" loading="lazy"></div>
                     <div class="event-body">
                         <div class="event-meta mono"><span>CloudOps Show &middot; Ep 16</span><span class="event-type">YouTube</span></div>
+                        <div class="event-loc mono"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></svg><span>Virtual</span></div>
                         <h3>Observe your Agentic AI apps hosted anywhere</h3>
                         <p>CloudWatch AI observability and troubleshooting across Bedrock AgentCore, EC2, EKS, and ECS.</p>
                         <a href="https://www.youtube.com/watch?v=oS1vBeidLNs&list=PLehXSATXjcQHj8bPSf0uZuQBoxJ7a7ag7&index=7" target="_blank" rel="noopener" class="text-link">Watch Episode &rarr;</a>
@@ -522,6 +551,7 @@
                     <div class="event-media"><img src="images/summit-la-1.jpg" alt="AWS Summit LA COP401" loading="lazy"></div>
                     <div class="event-body">
                         <div class="event-meta mono"><span>AWS Summit LA</span><span class="event-type">Code Talk</span></div>
+                        <div class="event-loc mono"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Los Angeles</span></div>
                         <h3>Agentic AI Observability with Amazon CloudWatch (COP401)</h3>
                         <p>Live coding: AI agents with contextual telemetry and ADOT auto-instrumentation across AgentCore, EKS, ECS, and EC2.</p>
                     </div>
@@ -530,6 +560,7 @@
                     <div class="event-media"><img src="images/summit-nyc-1.jpg" alt="AWS Summit NYC COP301" loading="lazy"></div>
                     <div class="event-body">
                         <div class="event-meta mono"><span>AWS Summit NYC</span><span class="event-type">Builders Session</span></div>
+                        <div class="event-loc mono"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>New York</span></div>
                         <h3>Hands-on experience with Amazon CloudWatch (COP301)</h3>
                         <p>From infrastructure monitoring to APM and advanced digital experience monitoring with CloudWatch.</p>
                     </div>
@@ -538,6 +569,7 @@
                     <div class="event-media"><img src="images/partner-equip-1.jpg" alt="Partner Equip" loading="lazy"></div>
                     <div class="event-body">
                         <div class="event-meta mono"><span>Partner Equip</span><span class="event-type">Partner Event</span></div>
+                        <div class="event-loc mono"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Seattle</span></div>
                         <h3>Scaling IT with next-gen AWS Systems Manager</h3>
                         <p>Partner enablement on the latest Systems Manager capabilities for scaling IT operations.</p>
                     </div>
@@ -546,6 +578,7 @@
                     <div class="event-media"><img src="images/reinvent2024-1.jpg" alt="re:Invent 2024 COP318" loading="lazy"></div>
                     <div class="event-body">
                         <div class="event-meta mono"><span>AWS re:Invent 2024</span><span class="event-type">Code Talk</span></div>
+                        <div class="event-loc mono"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Las Vegas</span></div>
                         <h3>Streamlining incident response with AWS Systems Manager (COP318)</h3>
                         <p>Hands-on session demonstrating streamlined incident response workflows with Systems Manager.</p>
                         <a href="https://github.com/sunkavar/reInvent2024-COP318" target="_blank" rel="noopener" class="text-link">View Code &rarr;</a>

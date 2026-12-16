@@ -10,19 +10,19 @@
     --gray-950: #0a0f1e;
     --gray-800: #1e293b;
     --gray-600: #475569;
-    --gray-500: #64748b;
+    --gray-500: #566579;
     --gray-300: #cbd5e1;
     --gray-200: #e2e8f0;
     --gray-100: #f1f5f9;
 
-    --green-600: #16a34a;
+    --green-600: #15803d;
     --green-500: #22c55e;
-    --cyan-600: #0891b2;
+    --cyan-600: #0e7490;
     --cyan-500: #06b6d4;
     --blue-600: #2563eb;
     --purple-600: #7c3aed;
     --pink-600: #db2777;
-    --amber-600: #d97706;
+    --amber-600: #9a4a08;
 
     /* Semantic */
     --color-bg: #fbfbfd;
@@ -35,7 +35,7 @@
     --color-terminal: var(--green-600);
     --color-accent: var(--cyan-600);
 
-    --gradient-cta: linear-gradient(135deg, #059669, #2563eb);
+    --gradient-cta: linear-gradient(135deg, #047857, #2563eb);
     --gradient-text: linear-gradient(120deg, #0891b2, #7c3aed);
     --card-hover-bg: #f2fbfd;
 
@@ -266,7 +266,7 @@ html.dark .theme-toggle .moon-icon { display: none; }
 
 .search-kbd {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
     padding: 2px 6px;
     color: var(--gray-500);
     background: var(--gray-100);
@@ -837,7 +837,7 @@ html.dark .theme-toggle .moon-icon { display: none; }
     gap: 6px;
     margin-top: 10px;
     padding: 4px 12px;
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.07em;
     text-transform: uppercase;
@@ -1016,7 +1016,7 @@ html.dark .timeline-item:hover .timeline-badge {
 
 .skill-tag {
     padding: 4px 12px;
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
     font-weight: 600;
     color: var(--gray-600);
     background: var(--gray-100);
@@ -1089,6 +1089,32 @@ html.dark .timeline-item:hover .timeline-badge {
 
 .event-card.featured .event-media { aspect-ratio: 16 / 6.6; }
 
+/* Featured duo: left photo fills the width, right portrait photo shows uncropped. */
+.event-card.featured .event-media.event-media-duo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 2px;
+    aspect-ratio: auto;
+    height: clamp(260px, 34vw, 540px);
+}
+
+.event-media-duo .duo-wide { object-position: center 72%; }
+
+.event-media-duo .duo-full {
+    width: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+}
+
+.event-loc {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--gray-500);
+}
+
 .event-media img {
     width: 100%;
     height: 100%;
@@ -1103,7 +1129,7 @@ html.dark .timeline-item:hover .timeline-badge {
     top: 14px;
     left: 14px;
     padding: 5px 12px;
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.14em;
     color: #fff;
@@ -1313,7 +1339,7 @@ html.dark .timeline-item:hover .timeline-badge {
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 0.68rem;
+    font-size: 0.6875rem;
 }
 
 .sample-type {
@@ -1410,7 +1436,7 @@ html.dark .timeline-item:hover .timeline-badge {
 }
 
 .cred-issuer {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 600;
     color: var(--color-terminal);
     letter-spacing: 0.06em;
@@ -1612,7 +1638,7 @@ html.dark .timeline-item:hover .timeline-badge {
 .search-input::placeholder { color: var(--gray-500); }
 
 .search-esc {
-    font-size: 0.66rem;
+    font-size: 0.6875rem;
     padding: 3px 7px;
     color: var(--gray-500);
     background: var(--gray-100);
@@ -1652,7 +1678,7 @@ html.dark .timeline-item:hover .timeline-badge {
 .search-result-tag {
     flex-shrink: 0;
     font-family: var(--font-mono);
-    font-size: 0.62rem;
+    font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     padding: 3px 9px;
@@ -1709,6 +1735,11 @@ html.dark {
     --gray-300: #454545;
     --gray-200: #2e2e2e;
     --gray-100: rgba(242, 242, 242, 0.07);
+
+    /* Brighter accents survive on the near-black canvas; the light-theme tokens are darkened for AA text */
+    --green-600: #16a34a;
+    --cyan-600: #0891b2;
+    --amber-600: #d97706;
 
     --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
     --shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.4), 0 18px 40px -16px rgba(0, 0, 0, 0.7);
@@ -1879,7 +1910,7 @@ html.dark .cred-media {
     .skill-card { gap: 8px; }
     .skill-card p { display: none; }
     .skill-card h3 { font-size: 0.95rem; }
-    .chip-sm { padding: 4px 10px; font-size: 0.66rem; }
+    .chip-sm { padding: 4px 10px; font-size: 0.6875rem; }
 
     /* Open source: type badge + stat + title */
     .sample-card { gap: 8px; }
@@ -1899,7 +1930,7 @@ html.dark .cred-media {
        the full viewport width to wrap cleanly. */
     .skill-grid { grid-template-columns: 1fr; gap: 10px; }
     .skill-icon-box { width: 36px; height: 36px; }
-    .skill-tag { padding: 3px 9px; font-size: 0.62rem; }
+    .skill-tag { padding: 3px 9px; font-size: 0.6875rem; }
 
     /* Stats stay a 2x2 grid: four compact tiles instead of a tall stack */
     .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
