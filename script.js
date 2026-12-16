@@ -2,7 +2,6 @@
    Raviteja Sunkavalli — Portfolio interactions
    - Typed hero command
    - Count-up stats on scroll into view
-   - Infinite marquee (content duplication)
    - Scroll reveals, nav state, mobile menu
    ============================================================ */
 
@@ -71,7 +70,7 @@
        when close, plus a subtle cursor "grab" effect. 2D canvas, no deps. */
     var particleCanvas = document.getElementById('particleCanvas');
 
-    if (particleCanvas && !prefersReducedMotion) {
+    if (particleCanvas && !prefersReducedMotion && window.innerWidth > 768) {
         (function () {
             var ctx = particleCanvas.getContext('2d');
             var hero = particleCanvas.parentElement;
@@ -197,11 +196,6 @@
         })();
     }
 
-    /* ---------- Marquee: duplicate track content for seamless loop ---------- */
-    document.querySelectorAll('.marquee-track').forEach(function (track) {
-        track.innerHTML += track.innerHTML;
-    });
-
     /* ---------- Count-up animation (adapted from 21st.dev Count Animation) ---------- */
     var DURATION = 2000;
     var easeOutQuart = function (t) { return 1 - Math.pow(1 - t, 4); };
@@ -297,7 +291,7 @@
 
     /* ---------- Active nav link ---------- */
     var sections = document.querySelectorAll('section[id], header[id]');
-    var navLinks = document.querySelectorAll('.nav-link');
+    var navLinks = document.querySelectorAll('.nav-link, .tab');
 
     var sectionObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
